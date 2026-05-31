@@ -19,11 +19,14 @@ class ProductDetailsActivity : AppCompatActivity() {
         val price = intent.getDoubleExtra("product_price", 0.0)
         val description = intent.getStringExtra("product_description")
         val thumbnail = intent.getStringExtra("product_thumbnail")
+        val rating = intent.getDoubleExtra("product_rating", 0.0)
+
 
         binding.textProductDetailsName.text = title
         binding.textProductDetailsCategory.text = category
         binding.textProductDetailsPrice.text = "$$price"
         binding.textProductDetailsDescription.text = description
+        binding.textProductDetailsRating.text = "Rating: $rating"
 
         Glide.with(this)
             .load(thumbnail)
