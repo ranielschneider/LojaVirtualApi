@@ -6,6 +6,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.ranielschneider.lojavirtualapi.databinding.ActivityMainBinding
 import kotlinx.coroutines.launch
+import android.content.Intent
 
 class MainActivity : AppCompatActivity() {
 
@@ -27,6 +28,14 @@ class MainActivity : AppCompatActivity() {
             try {
                 val response = RetrofitInstance.api.getProducts()
                 val adapter = ProductAdapter(response.products){ product ->
+                    val intent = Intent(this@MainActivity, ProductDetailsActivity::class.java)
+                    intent.putExtra("product_id", product.id)
+                    intent.putExtra("product_title", product.title)
+                    intent.putExtra("product_category", product.category)
+                    intent.putExtra("product_price", product.price)
+                    intent.putExtra("product_description", product.description)
+                    intent.putExtra("product_thumbnail", product.thumbnail)
+                    startActivity(intent)
 
                 }
                 binding.recyclerProducts.layoutManager = LinearLayoutManager(this@MainActivity)

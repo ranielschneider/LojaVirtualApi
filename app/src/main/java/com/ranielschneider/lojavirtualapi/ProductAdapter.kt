@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.ranielschneider.lojavirtualapi.databinding.ItemProductBinding
+import com.bumptech.glide.Glide
 
 class ProductAdapter (
     private val products: List<Product>,
@@ -18,6 +19,10 @@ class ProductAdapter (
             binding.textProductName.text = product.title
             binding.textProductCategory.text = product.category
             binding.textProductPrice.text = "${product.price}"
+
+            Glide.with(binding.root.context)
+                .load(product.thumbnail)
+                .into(binding.imageProduct)
 
             binding.root.setOnClickListener {
                 onItemClick(product)
