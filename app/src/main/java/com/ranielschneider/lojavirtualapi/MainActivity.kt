@@ -36,6 +36,7 @@ class MainActivity : AppCompatActivity() {
                     intent.putExtra("product_description", product.description)
                     intent.putExtra("product_thumbnail", product.thumbnail)
                     intent.putExtra("product_rating", product.rating)
+                    intent.putExtra("product_stock", product.stock)
                     startActivity(intent)
 
                 }
