@@ -19,6 +19,7 @@ class ProductAdapter (
             binding.textProductName.text = product.title
             binding.textProductCategory.text = product.category
             binding.textProductPrice.text = "${product.price}"
+            binding.textProductDiscount.text = "${product.discountPercentage}% off"
 
             Glide.with(binding.root.context)
                 .load(product.thumbnail)
